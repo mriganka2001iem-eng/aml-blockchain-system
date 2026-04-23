@@ -161,3 +161,30 @@ This project is licensed under the **MIT License**. See the `LICENSE` file for f
   * Open Source Software Project – AML + Blockchain System
   * GitHub: [@ImMriganka](https://www.google.com/search?q=https://github.com/ImMriganka)
 
+  ## CI/CD Pipeline
+                                                                                                                                                                                                                     
+  This project uses **Jenkins** for continuous integration and automated builds.                                                                                                                                     
+                                                                                                                                                                                                                     
+  ### Pipeline Stages                                                                                                                                                                                                
+                  
+  | Stage | Description |                                                                                                                                                                                            
+  |---|---|       
+  | **Install Dependencies** | Creates Python virtual environment and installs Flask, Scikit-learn, Web3, SHAP, and other required packages |                                                                        
+  | **Train ML Model** | Trains the RandomForest fraud detection model and saves `fraud_model.pkl`, `feature_names.pkl`, `model_metadata.json` |                                                                     
+  | **Compile Smart Contracts** | Compiles `LedgerLockAML.sol` Solidity smart contract using Hardhat |                                                                                                               
+  | **Smoke Test** | Verifies Flask application starts without errors |                                                                                                                                              
+  | **Archive Artifacts** | Archives `fraud_model.pkl`, `feature_names.pkl`, and `chain.json` after every build |                                                                                                    
+                                                                                                                                                                                                                     
+  ### Build Trigger                                                                                                                                                                                                  
+                                                                                                                                                                                                                     
+  - Jenkins automatically polls the `main` branch every **5 minutes**                                                                                                                                                
+  - A new build is triggered automatically whenever new commits are pushed
+                                                                                                                                                                                                                     
+  ### Prerequisites to Run Jenkins Locally                                                                                                                                                                           
+                                                                                                                                                                                                                     
+  - Jenkins LTS                                                                                                                                                                                                      
+  - Python 3.8+   
+  - Node.js 18+                                                                                                                                                                                                      
+  - Java 17 or 21                                                                                                                                                                                                    
+  - Homebrew (macOS) 
+
